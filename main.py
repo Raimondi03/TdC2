@@ -100,7 +100,7 @@ t1 = Trave(
     A_s = 0.0,
 )
 
-Armatura(As=1200.0)
+t1.armatura = Armatura(As_inf=1200.0)
 ver.taglio(t1)
 ver.fessurazione(t1, n_barre=4, w_lim=0.3)
 
@@ -124,7 +124,6 @@ s1 = SolaioElemento(
     p        = 0.005,    # carico (MPa = N/mm²)
     # h1 e h2 default = c_nom dal progetto
     phi_long = 12.0,
-    A_s = 0.0,
 )
 
 # 4a. Analisi piastra → calcola Mx, My, Mxy, armature Wood-Armer
@@ -138,8 +137,6 @@ Asx_inf_max = float(np.max(res_sol["Asx_inf"]))
 Asy_inf_max = float(np.max(res_sol["Asy_inf"]))
 
 ver.fessurazione(s1,
-                 Asx=Asx_inf_max,
-                 Asy=Asy_inf_max,
                  phi_barre=12.0,
                  w_lim=0.3)
 
