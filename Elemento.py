@@ -1,5 +1,6 @@
 import numpy as np
 from Progetto import Progetto
+from Armatura import Armatura
 
 
 # ===========================================================================
@@ -55,7 +56,7 @@ class ElementoStrutturale:
         self.d = h - progetto.c_nom - phi_staffe - phi_long / 2
 
         # Armatura
-        self.A_s = A_s
+        self.armatura = Armatura(As_inf=A_s)
 
         # Sollecitazioni [N kN, V kN, M kNm]
         self.sollecitazioni = sollecitazioni if sollecitazioni is not None \
@@ -82,7 +83,7 @@ class ElementoStrutturale:
     @property
     def A_s(self) -> float:
         """Compatibilità con le verifiche uniassiali — usa As o max(Asx, Asy)"""
-        return self.armatura.A_s_equivalente()
+        return self.armatura.A_s_trazione
 
     # ------------------------------------------------------------------
     # Utilità
@@ -96,10 +97,10 @@ class ElementoStrutturale:
               f"M={self.sollecitazioni[2]:.1f} kNm")
         print(f"{'─'*55}")
 
-    def aggiorna_armatura(self, A_s: float):
-        """Aggiorna l'armatura longitudinale (output del progetto → input verifica)."""
-        self.A_s = A_s
-        print(f"  [{self.nome}] Armatura aggiornata: As = {A_s:.1f} mm²")
+    def aggiorna_armatura(self, armatura: 'Armatura'):
+        """Aggiorna l'armatura (output del progetto → input verifica)."""
+        self.armatura = armatura
+        print(f"  [{self.nome}] Armatura aggiornata: {armatura!r}")
 
 
 # ===========================================================================
